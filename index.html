@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For You — A Little Love Note</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffeaf4;
+      --accent:#ff69b4;
+      --muted:#6b6b6b;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.7);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;smooth-font-smoothing:antialiased;background:linear-gradient(180deg,#fffaf8 0%, #fff0f5 100%)}
+    .wrap{max-width:980px;margin:48px auto;padding:28px}
+    header{display:flex;align-items:center;gap:18px}
+    .logo{display:flex;flex-direction:column}
+    h1{font-family:'Playfair Display',serif;margin:0;font-size:32px;color:#2b2b2b}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:22px;margin-top:26px}
+    @media(max-width:880px){.grid{grid-template-columns:1fr}}
+
+    .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 8px 26px rgba(18,18,18,0.06);color:#222}
+    .messages{display:flex;flex-direction:column;gap:12px}
+
+    .msg{padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(246,246,248,0.9),rgba(255,255,255,0.8));border:1px solid rgba(0,0,0,0.04);}
+    .msg h3{margin:0;font-size:18px;color:#ff69b4}
+    .msg p{margin:8px 0 0;color:#a10606;line-height:1.45}
+
+    .controls{display:flex;flex-direction:column;gap:12px}
+    .input,textarea,button{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.08);font-size:14px}
+    textarea{min-height:110px;resize:vertical}
+    button{background:var(--accent);color:white;border:0;cursor:pointer;font-weight:600}
+
+    .side-hero{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+    .heart{font-size:72px;line-height:1;transform:translateY(0);transition:transform .25s ease}
+
+    .reveal{margin-top:12px;padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#ffeef6);border:1px solid rgba(216,51,108,0.12)}
+    .big-love{font-family:'Playfair Display',serif;font-size:28px;color:var(--accent);}
+
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* small flourish */
+    .confetti{position:fixed;left:0;top:0;pointer-events:none;width:100%;height:100%;overflow:hidden}
+    .confetti span{position:absolute;display:block;width:10px;height:18px;background:var(--accent);opacity:0;transform:translateY(-20px) rotate(0deg)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div style="font-size:28px">💌</div>
+      </div>
+      <div>
+        <h1>Dear Aphelele</h1>
+        <p class="lead">A small gesture to show my appreciation for you.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main class="card">
+        <h2 style="margin-top:0">Messages</h2>
+        <div class="messages" id="messages">
+          <!-- Pre-filled heartfelt messages -->
+          <article class="msg">
+            <h3>THE DAY EVERYTHING CHANGED</h3>
+            <p>Ever since the 27th of March,I've felt so lucky to have met you. Our friendship quickly turned into an unbreakable bond. You have become a important part of my life and I treasure every moment we share.</p>
+          </article>
+
+          <article class="msg">
+            <h3>ALWAYS BY YOUR SIDE</h3>
+            <p>I want you to know that no matter what, I'm always here for you. Through every laugh, every challenge, and every quiet moment, I'll stand by your side. You will never be alone as long as I am alive.</p>
+          </article>
+
+          <article class="msg">
+            <h3>YOU'RE HEAVENSENT</h3>
+            <p>Sometimes I feel like God put you in my life for a reason. You bring so much warmth and joy that I can't help but feel excited to spent the rest of my life with you, tell you stories till you fall asleep, share laughs with you, eat and sleep like nobodies business, but most of all I can't wait to marry you and start a family with you.</p>
+          </article>
+
+        </div>
+
+        <div style="margin-top:16px" class="card">
+          <h3 style="margin:0 0 8px 0">Write a new note</h3>
+          <div class="controls">
+            <input id="title" class="input" placeholder="Short title" />
+            <textarea id="body" placeholder="Write something lovely..."></textarea>
+            <button id="addBtn">Add message</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card side-hero">
+        <div class="heart" id="heart">❤️</div>
+        <div class="reveal">
+          <div style="font-size:14px;color:var(--muted)">When you're ready...</div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button id="revealBtn">Reveal the final line</button>
+            <button id="surpriseBtn" style="background:transparent;color:var(--accent);border:1px solid rgba(216,51,108,0.12)">Play animation</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;font-size:13px;color:var(--muted)">STRANGER ❤️ ALLIGATOR </div>
+
+        <div id="final" style="display:none;margin-top:14px;text-align:center">
+          <div class="big-love">I love you Aphelele Ndovela.</div>
+          <img src="ap.png" alt="Your image here" style="margin-top:12px;width:100%;max-width:260px;border-radius:12px;opacity:0.95" />
+          <div style="margin-top:8px;color:var(--muted);font-size:13px">— Always and forever</div>
+        </div>
+          <div style="margin-top:8px;color:var(--muted);font-size:13px">— Till death do us part</div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      STRANGER ❤️ ALLIGATOR FOR ETERNITY
+    </footer>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    // Add message logic
+    const messagesEl = document.getElementById('messages');
+    document.getElementById('addBtn').addEventListener('click', () => {
+      const title = document.getElementById('title').value.trim();
+      const body = document.getElementById('body').value.trim();
+      if(!body) return alert('Please write something to add.');
+      const article = document.createElement('article');
+      article.className = 'msg';
+      article.innerHTML = `<h3>${escapeHtml(title || 'A note')}</h3><p>${escapeHtml(body)}</p>`;
+      messagesEl.prepend(article);
+      document.getElementById('title').value = '';
+      document.getElementById('body').value = '';
+    });
+
+    // Reveal final line
+    const final = document.getElementById('final');
+    document.getElementById('revealBtn').addEventListener('click', () => {
+      final.style.display = 'block';
+      document.getElementById('heart').classList.add('pop');
+      runConfetti();
+    });
+
+    document.getElementById('surpriseBtn').addEventListener('click', runConfetti);
+
+    function escapeHtml(unsafe){
+      return unsafe.replace(/[&<>"']/g, function(m){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#039;"})[m];});
+    }
+
+    // Simple confetti
+    function runConfetti(){
+      const wrap = document.getElementById('confetti');
+      wrap.innerHTML = '';
+      for(let i=0;i<32;i++){
+        const s = document.createElement('span');
+        s.style.left = Math.random()*100 + '%';
+        s.style.top = (Math.random()*30 - 10) + '%';
+        s.style.transform = `translateY(-10px) rotate(${Math.random()*360}deg)`;
+        s.style.background = Math.random()>0.5? '#ff6b92':'#ffcfdf';
+        s.style.opacity = 1;
+        wrap.appendChild(s);
+        // animate
+        (function(el){
+          const dur = 1800 + Math.random()*1200;
+          el.animate([
+            {transform:el.style.transform + ' translateY(0)', opacity:1},
+            {transform:el.style.transform + ' translateY(800px) rotate('+ (Math.random()*720) +'deg)', opacity:0}
+          ],{duration:dur,iterations:1,easing:'cubic-bezier(.2,.8,.2,1)'});
+          setTimeout(()=>el.remove(),dur);
+        })(s);
+      }
+    }
+  </script>
+</body>
+</html>
